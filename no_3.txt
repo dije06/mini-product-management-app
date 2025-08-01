@@ -1,0 +1,38 @@
+//soal
+function d(p, t) { 
+	if (t === 'GOLD') { 
+		return p * 0.8; 
+	} else if (t === 'SILVER') { 
+		return p * 0.9; 
+	} else { 
+		return p; 
+	} 
+}
+
+//hasil refactor
+
+const GOLD_TYPE=GOLD
+const SILVER_TYPE=SILVER
+const DISCOUNT_GOLD=0.9
+const DISCOUNT_SILVER=0.9
+
+function discount(price, type) { 
+	if (type === GOLD_TYPE) { 
+		return price * DISCOUNT_GOLD; 
+	} else if (type === SILVER_TYPE) { 
+		return price * DISCOUNT_SILVER; 
+	} else { 
+		return price; 
+	} 
+}
+
+//alasan
+1. mengganti nama variable agar lebih mudah dibaca 
+	1.1 d menjadi discount
+	1.2 p menjadi price
+	1.3 t menjadi type
+2. semua variable hardcode dibuat menjadi const supaya lebih mudah untuk dirubah apabila perlu dikemudian hari
+	2.1 "GOLD" diganti variable constant GOLD_TYPE
+	2.2 "SILVER" diganti variable constant GOLD_TYPE
+	2.3 0.8 diganti variable constant DISCOUNT_GOLD
+	2.4 0.9 diganti variable constant DISCOUNT_SILVER
